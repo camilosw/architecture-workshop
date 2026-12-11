@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Incidents</h2>
+<table>
+  <tr><th>#</th><th>Title</th><th>Description</th><th>Status</th></tr>
+  {% for incident in incidents %}
+  <tr>
+    <td>{{ incident.id }}</td>
+    <td>{{ incident.title }}</td>
+    <td>{{ incident.description }}</td>
+    <td class="status">{{ incident.status }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No incidents yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

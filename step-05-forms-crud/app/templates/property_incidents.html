@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Incidents of {{ property.address }}</h2>
+<ul>
+  {% for incident in incidents %}
+  <li>
+    <a href="/incidents/{{ incident.id }}">#{{ incident.id }} – {{ incident.title }}</a>
+    (<span class="status">{{ incident.status }}</span>)
+  </li>
+  {% else %}
+  <li>This property has no incidents.</li>
+  {% endfor %}
+</ul>
+<p><a href="/">← Back to all incidents</a></p>
+{% endblock %}

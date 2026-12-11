@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Incidents</h2>
+<table>
+  <tr><th>#</th><th>Property</th><th>Title</th><th>Status</th><th>Created</th></tr>
+  {% for incident in incidents %}
+  <tr>
+    <td>{{ incident.id }}</td>
+    <td>
+      <a href="/properties/{{ incident.property_id }}">
+        {{ properties[incident.property_id].address }}
+      </a>
+    </td>
+    <td>{{ incident.title }}</td>
+    <td class="status">{{ incident.status }}</td>
+    <td>{{ incident.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No incidents yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

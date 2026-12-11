@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Incident #{{ incident.id }}: {{ incident.title }}</h2>
+<p><strong>Property:</strong> {{ property.address }}</p>
+<p><strong>Description:</strong> {{ incident.description }}</p>
+<p><strong>Priority:</strong> {{ incident.priority }}</p>
+<p><strong>Status:</strong> <span class="status">{{ incident.status }}</span></p>
+<p><strong>Created:</strong> {{ incident.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+
+<h3>Agent: change status</h3>
+<form method="post" action="/incidents/{{ incident.id }}/status">
+  <select name="status">
+    {% for status in statuses %}
+    <option value="{{ status }}" {% if incident.status == status %}selected{% endif %}>{{ status }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Update status</button>
+</form>
+
+<p><a href="/incidents/{{ incident.id }}/delete">Delete this incident</a></p>
+<p><a href="/">← Back to all incidents</a></p>
+{% endblock %}

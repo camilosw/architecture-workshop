@@ -1,0 +1,19 @@
+# PostgreSQL for the workshop.
+# Start:  docker compose up -d
+# Stop:   docker compose down        (add -v to also delete all the data)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop
+      POSTGRES_DB: workshop
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates one database per step (only the first time the volume is created)
+      - ./db-init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:

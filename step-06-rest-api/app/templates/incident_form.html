@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Report an incident</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<!-- method="post": the browser sends the fields to POST /incidents -->
+<form method="post" action="/incidents">
+  <label>Property
+    <select name="property_id">
+      {% for property in properties %}
+      <option value="{{ property.id }}" {% if form.property_id == property.id %}selected{% endif %}>
+        {{ property.address }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Title
+    <input name="title" value="{{ form.title or '' }}">
+  </label>
+
+  <label>Description
+    <textarea name="description" rows="4">{{ form.description or '' }}</textarea>
+  </label>
+
+  <label>Priority
+    <select name="priority">
+      {% for priority in priorities %}
+      <option value="{{ priority }}" {% if (form.priority or 'normal') == priority %}selected{% endif %}>
+        {{ priority }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <button type="submit">Send</button>
+</form>
+<p><a href="/">← Back</a></p>
+{% endblock %}
