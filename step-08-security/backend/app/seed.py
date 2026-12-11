@@ -7,5 +7,5 @@ def seed():
     if property_service.list_properties():
         return  # we already have data, do nothing
 
-    property_service.create_property("Calle 10 #20-30, Apt 101")
-    property_service.create_property("Carrera 5 #12-45")
+    property_service.create_property("Hauptstraße 12, 10115 Berlin")
+    property_service.create_property("Gartenweg 5, 80331 München")
