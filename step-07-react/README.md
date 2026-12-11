@@ -35,7 +35,7 @@ Files: `frontend/src/App.jsx` and `frontend/src/components/`.
 
 ## Run it (two terminals)
 
-PostgreSQL must be running (`docker compose up -d` at the root of the repo).
+PostgreSQL must be running (`docker compose up -d` at the root of the repo, or a Neon database in `.env`: see the root README).
 
 Terminal 1 – backend:
 

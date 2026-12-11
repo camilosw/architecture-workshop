@@ -23,7 +23,7 @@ same changes in the same order.
 
 ## Run it
 
-PostgreSQL must be running (`docker compose up -d` at the root of the repo).
+PostgreSQL must be running (`docker compose up -d` at the root of the repo, or a Neon database in `.env`: see the root README).
 
 ```bash
 cd step-04-migrations

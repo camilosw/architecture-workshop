@@ -26,7 +26,7 @@ Property 1 ──── * Incident
 
 ## Run it
 
-1. Start PostgreSQL (from the root of the repo): `docker compose up -d`
+1. Start PostgreSQL (from the root of the repo): `docker compose up -d`. No Docker? Use Neon: see "Plan B" in the root README.
 2. Then:
 
 ```bash

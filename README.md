@@ -36,29 +36,97 @@ Every folder has its own `README.md` with what's new and how to run it.
 
 - **Python 3.12+** – https://www.python.org/downloads/
 - **Node.js 20+** (steps 7 and 8) – https://nodejs.org/
-- **Docker Desktop** (for PostgreSQL) – https://www.docker.com/products/docker-desktop/
+- **Docker Desktop** (for PostgreSQL, Plan A) **or** a free **Neon** account (Plan B) – see [The database](#the-database-postgresql)
 - A code editor, e.g. **VS Code**
 
-## Start the database
+## The database (PostgreSQL)
 
-From the root of this repository:
+From step 3 on, the app needs a PostgreSQL database. Choose **one** option:
+
+- **Plan A – Docker** (on your computer, works offline).
+- **Plan B – Neon** (in the cloud, free, nothing to install).
+
+### Plan A – Docker
+
+**What is Docker?** A program that runs other programs inside "containers":
+ready-made boxes that include everything they need. With one command we get
+a PostgreSQL server, without installing PostgreSQL itself.
+`docker-compose.yml` (at the root of this repo) is the "recipe" that says
+which container we want and how to configure it.
+
+**1. Install Docker Desktop** (only once)
+
+- Download it from https://www.docker.com/products/docker-desktop/ and install it.
+- Windows: if the installer asks to enable **WSL 2**, say yes and restart the computer.
+- Open **Docker Desktop** and wait until it says *Engine running*
+  (the whale icon stops moving). Docker Desktop must be open every time
+  you use the database.
+- Check it in a terminal:
+  ```bash
+  docker --version
+  ```
+
+**2. Start the database**
+
+In a terminal, from the root of this repository (the folder with `docker-compose.yml`):
 
 ```bash
 docker compose up -d
 ```
 
-This starts PostgreSQL on `localhost:5432` (user `workshop`, password
-`workshop`) with **one database per step** (`step03` ... `step08`), so the
-steps don't interfere with each other.
+- The first time it downloads PostgreSQL (a few minutes).
+- `-d` = "detached": it keeps running in the background and gives you the terminal back.
+- It creates PostgreSQL on `localhost:5432` (user `workshop`, password
+  `workshop`) with **one database per step** (`step03` ... `step08`), so the
+  steps don't interfere with each other.
+- That's all: the code of each step already points to this database.
+
+**3. Useful commands**
 
 ```bash
-docker compose down       # stop it (data is kept)
+docker compose ps         # is it running?
+docker compose logs db    # see PostgreSQL's messages (if something fails)
+docker compose down       # stop it (your data is kept)
 docker compose down -v    # stop it and DELETE all the data (fresh start)
 ```
 
-> Don't have Docker? Install PostgreSQL directly, create a user `workshop`
-> with password `workshop`, and run the SQL in `db-init/create-databases.sql`.
-> Or set the `DATABASE_URL` environment variable to any PostgreSQL you have.
+You can also see the container, and start or stop it, in the Docker Desktop window.
+
+**Common problems**
+
+- *"Cannot connect to the Docker daemon"* → Docker Desktop is not open yet.
+- *"port 5432 is already allocated"* → there is already a PostgreSQL installed
+  on your computer using that port. Stop it, or use Plan B.
+
+### Plan B – A free PostgreSQL in the cloud (Neon)
+
+If Docker doesn't work on your computer, use [Neon](https://neon.tech): a
+PostgreSQL in the cloud, free, with nothing to install. The code doesn't
+change at all, only the address of the database (`DATABASE_URL`).
+
+1. Create a free account at https://neon.tech and create a **project**.
+2. Create one database per step, so they don't interfere: in the Neon console,
+   open your branch (usually `main`), go to the **Databases** tab, click
+   **New database** and create `step03`, `step04`, ... `step08`
+   (only the ones you need).
+3. Click **Connect**, choose the database (e.g. `step05`) and copy the
+   connection string. It looks like this:
+   ```
+   postgresql://neondb_owner:AbC123@ep-cool-name-123456.eu-central-1.aws.neon.tech/step05?sslmode=require
+   ```
+4. In the step's folder (for example `step-05-forms-crud/`; in steps 7 and 8,
+   the `backend/` folder) copy `.env.example` to a new file called `.env`.
+5. In `.env`, set `DATABASE_URL` to the connection string, changing the
+   beginning from `postgresql://` to **`postgresql+psycopg://`** (this tells
+   Python which driver to use):
+   ```
+   DATABASE_URL=postgresql+psycopg://neondb_owner:AbC123@ep-cool-name-123456.eu-central-1.aws.neon.tech/step05?sslmode=require
+   ```
+6. Run the step as usual. Repeat steps 3–5 for each step folder.
+
+> `.env` contains your password: it is in `.gitignore`, so it never goes to GitHub.
+> Bonus: this is exactly how the app will connect to its database when it is
+> deployed on the internet (see step 9).
 
 ## Run a step
 

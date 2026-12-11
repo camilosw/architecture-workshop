@@ -8,7 +8,10 @@ Run it (with the app started at least once, so the tables exist):
 
 import psycopg
 
-DATABASE_URL = "postgresql://workshop:workshop@localhost:5432/step03"
+from app.database import DATABASE_URL as SQLALCHEMY_URL
+
+# psycopg wants "postgresql://...", SQLAlchemy wants "postgresql+psycopg://..."
+DATABASE_URL = SQLALCHEMY_URL.replace("postgresql+psycopg://", "postgresql://")
 
 
 def create_incident(property_id: int, title: str, description: str):
