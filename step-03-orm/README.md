@@ -11,7 +11,7 @@ and SQLModel writes the SQL for us.
 | `app/database.py` | **New.** The engine (how to connect to PostgreSQL). |
 | `app/models.py` | **New.** `Property` and `Incident` tables as Python classes. |
 | `app/repositories/` | Now uses a `Session` to read/write the database. |
-| `app/services/`, `app/routes/` | Small changes: incidents now belong to a property. |
+| `app/services/`, `app/controllers/` | Small changes: incidents now belong to a property. |
 | `app/seed.py` | **New.** Example data on first start. |
 | `comparison/` | **New.** Raw SQL vs ORM, side by side. |
 

@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import api_auth, api_incidents
+from app.controllers import api_auth, api_incidents
 from app.seed import seed
 
 

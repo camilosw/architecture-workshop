@@ -21,7 +21,7 @@ update and delete** them. CRUD = **C**reate, **R**ead, **U**pdate, **D**elete.
 - **Post/Redirect/Get**: after a successful POST we answer with a *redirect*
   (status 303) to a normal page. If the user presses F5, the form is not sent twice.
 - **Validation lives in the service** (`app/services/incidents.py`): the title
-  must have 5+ characters, etc. The service raises a `ValueError`; the route
+  must have 5+ characters, etc. The service raises a `ValueError`; the controller
   catches it and shows the form again with the error **and what the user typed**.
 - HTML forms only know GET and POST, so update and delete use POST.
   (In step 6, with an API, we will use PUT and DELETE.)
@@ -30,7 +30,7 @@ update and delete** them. CRUD = **C**reate, **R**ead, **U**pdate, **D**elete.
 
 - `app/repositories/incidents.py`: `get_by_id`, `update`, `delete`.
 - `app/services/incidents.py`: validation, `change_status` (+ email), `delete_incident`.
-- `app/routes/incidents.py`: the new pages.
+- `app/controllers/incidents.py`: the new pages.
 - `app/templates/`: `incident_form.html`, `incident_detail.html`, `incident_confirm_delete.html`.
 
 The database did not change, so there are no new migrations.

@@ -1,6 +1,6 @@
-"""get_current_user: a FastAPI "dependency" that protects routes.
+"""get_current_user: a FastAPI "dependency" that protects endpoints.
 
-Any route that adds `user: User = Depends(get_current_user)` will:
+Any controller function that adds `user: User = Depends(get_current_user)` will:
   1. read the header  "Authorization: Bearer <token>",
   2. ask the auth service who the token belongs to,
   3. answer 401 Unauthorized if there is no valid token.

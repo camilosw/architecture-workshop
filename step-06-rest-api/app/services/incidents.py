@@ -39,7 +39,7 @@ def get_incident(incident_id: int):
 
 def create_incident(property_id: int, title: str, description: str, priority: str = "normal"):
     # 1. Validate (business rules). If something is wrong we raise an error
-    #    with a message the user can understand. The route will show it.
+    #    with a message the user can understand. The controller will show it.
     title = title.strip()
     description = description.strip()
     if len(title) < 5:

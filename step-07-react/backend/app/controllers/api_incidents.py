@@ -1,7 +1,7 @@
-"""ROUTES layer – REST API (JSON instead of HTML).
+"""CONTROLLERS layer (presentation layer) – REST API (JSON instead of HTML).
 
-Look carefully: these routes call EXACTLY the same service functions as
-the HTML routes in incidents.py. The services and repositories did not
+Look carefully: these controller functions call EXACTLY the same service
+functions as the HTML controllers in incidents.py. The services and repositories did not
 change at all. Only the "front door" is different.
 
 REST conventions:

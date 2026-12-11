@@ -21,11 +21,11 @@ diff -r step-05-forms-crud/app step-06-rest-api/app
 | Step | Folder | Topic |
 |------|--------|-------|
 | 1 | [step-01-overview](step-01-overview/) | The big picture: frontend, backend, database, HTTP, hosting |
-| 2 | [step-02-layers-html](step-02-layers-html/) | Backend in 3 layers (routes / services / repositories) rendering HTML |
+| 2 | [step-02-layers-html](step-02-layers-html/) | Backend in 3 layers (controllers / services / repositories) rendering HTML |
 | 3 | [step-03-orm](step-03-orm/) | PostgreSQL with SQLModel + raw SQL vs ORM comparison |
 | 4 | [step-04-migrations](step-04-migrations/) | Alembic migrations (create tables, add a column, downgrade) |
 | 5 | [step-05-forms-crud](step-05-forms-crud/) | HTML form, validation, list / detail / update / delete |
-| 6 | [step-06-rest-api](step-06-rest-api/) | The same app as a REST API (only the routes change) |
+| 6 | [step-06-rest-api](step-06-rest-api/) | The same app as a REST API (only the controllers change) |
 | 7 | [step-07-react](step-07-react/) | React frontend using the API |
 | 8 | [step-08-security](step-08-security/) | Accounts, password hashing, JWT login, roles |
 | 9 | [step-09-wrap-up](step-09-wrap-up/) | Summary and next steps (emails, deployment...) |

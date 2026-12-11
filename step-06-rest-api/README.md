@@ -6,12 +6,13 @@ React app, a mobile app...) can use it.
 ## The key lesson
 
 ```
-                 ┌── routes/incidents.py      (HTML, step 5)  ──┐
+                 ┌── controllers/incidents.py      (HTML, step 5)  ──┐
 Browser / React ─┤                                              ├─> services/ ─> repositories/ ─> DB
-                 └── routes/api_incidents.py  (JSON, NEW)     ──┘
+                 └── controllers/api_incidents.py  (JSON, NEW)     ──┘
 ```
 
-**Only the routes layer changed.** `services/` and `repositories/` are
+**Only the controllers (presentation layer) changed.** Same kind of
+controller as before, it just returns JSON instead of HTML. `services/` and `repositories/` are
 exactly the same files as in step 5. Check it yourself:
 
 ```bash
@@ -37,7 +38,7 @@ service. That is the reward for separating layers.
 ## What's new
 
 - `app/schemas.py`: SQLModel classes **without** `table=True` that describe the JSON we accept.
-- `app/routes/api_incidents.py`: the API routes.
+- `app/controllers/api_incidents.py`: the API controllers.
 - `app/main.py`: registers the API and enables **CORS** for the React app (step 7).
 
 ## Run it

@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.routes import incidents
+from app.controllers import incidents
 from app.seed import seed
 
 

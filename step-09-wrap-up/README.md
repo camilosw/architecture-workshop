@@ -6,11 +6,11 @@
 React (step 7-8)
    │  fetch + JSON + token
    ▼
-routes/        HTTP: HTML pages (steps 2-5) or JSON API (step 6+), login check (step 8)
+controllers/   presentation: HTML pages (steps 2-5) or JSON API (step 6+), login check (step 8)
    ▼
-services/      business rules: status "received", validation, emails, permissions
+services/      business logic: status "received", validation, emails, permissions
    ▼
-repositories/  the only layer that talks to the database
+repositories/  data access: the only layer that talks to the database
    ▼
 PostgreSQL     tables described by SQLModel models, changed with Alembic migrations
 ```

@@ -6,12 +6,12 @@ Then open:    http://localhost:8000
 
 from fastapi import FastAPI
 
-from app.routes import incidents
+from app.controllers import incidents
 from app.services import incidents as incident_service
 
 app = FastAPI(title="Incident Manager")
 
-# Plug the routes (the "front door" of the app) into the application.
+# Plug the controllers (the "front door" of the app) into the application.
 app.include_router(incidents.router)
 
 # Create a couple of example incidents so the page is not empty.

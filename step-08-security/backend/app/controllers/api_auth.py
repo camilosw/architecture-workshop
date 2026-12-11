@@ -1,9 +1,9 @@
-"""ROUTES – register, log in, and "who am I"."""
+"""CONTROLLERS – register, log in, and "who am I"."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.models import User
-from app.routes.dependencies import get_current_user
+from app.controllers.dependencies import get_current_user
 from app.schemas import Token, UserCredentials, UserPublic
 from app.services import auth as auth_service
 

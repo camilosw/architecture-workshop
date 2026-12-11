@@ -1,8 +1,8 @@
-"""ROUTES layer – REST API for incidents, now protected with login.
+"""CONTROLLERS layer (presentation layer) – REST API for incidents, now protected with login.
 
-Every route receives the logged-in user (Depends(get_current_user)) and
+Every controller function receives the logged-in user (Depends(get_current_user)) and
 passes it to the service. The SERVICE decides what that user is allowed
-to do (business rule), and the route translates the answer to HTTP:
+to do (business rule), and the controller translates the answer to HTTP:
 
   ValueError       -> 400 Bad Request   (invalid data)
   PermissionError  -> 403 Forbidden     (logged in, but not allowed)
@@ -13,7 +13,7 @@ to do (business rule), and the route translates the answer to HTTP:
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.models import Incident, Property, User
-from app.routes.dependencies import get_current_user
+from app.controllers.dependencies import get_current_user
 from app.schemas import IncidentCreate, IncidentStatusUpdate
 from app.services import incidents as incident_service
 from app.services import properties as property_service

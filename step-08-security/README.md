@@ -27,10 +27,10 @@ can do (authorization).
 | `app/config.py`, `.env.example` | Secrets (`SECRET_KEY`) come from `.env`, never from the code. |
 | `app/services/auth.py` | Hash/verify passwords (bcrypt), create/read tokens (JWT), register, login. |
 | `app/repositories/users.py` | Read/save users. |
-| `app/routes/dependencies.py` | `get_current_user`: reads the `Authorization` header. 401 if missing/invalid. |
-| `app/routes/api_auth.py` | `POST /api/register`, `POST /api/login`, `GET /api/me`. |
+| `app/controllers/dependencies.py` | `get_current_user`: reads the `Authorization` header. 401 if missing/invalid. |
+| `app/controllers/api_auth.py` | `POST /api/register`, `POST /api/login`, `GET /api/me`. |
 | `app/services/incidents.py` | **Permission rules** (tenant sees own, agent sees all; only agents update/delete). |
-| `app/routes/api_incidents.py` | Every route requires a logged-in user; `PermissionError` → **403**. |
+| `app/controllers/api_incidents.py` | Every endpoint requires a logged-in user; `PermissionError` → **403**. |
 | `app/create_agent.py` | Create an agent account from the terminal. |
 
 The HTML pages from steps 2–6 were removed: from now on the React app is
@@ -47,7 +47,7 @@ the user interface.
 
 | Rule | Layer | Why |
 |------|-------|-----|
-| "You must be logged in" | routes (`get_current_user`) | It is about HTTP: reading a header |
+| "You must be logged in" | controllers (`get_current_user`) | It is about HTTP: reading a header |
 | "Tenants only see their own incidents" | **services** | It is a *business* rule |
 | "Only agents change status" | **services** | Same. React hides the buttons, but that is only comfort: **the real protection is in the backend** |
 
