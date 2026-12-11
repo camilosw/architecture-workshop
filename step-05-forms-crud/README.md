@@ -41,11 +41,9 @@ PostgreSQL must be running (`docker compose up -d` at the root of the repo, or a
 
 ```bash
 cd step-05-forms-crud
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload
+uv sync                          # first time: installs Python 3.12 and the libraries
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload
 ```
 
 Try it: report an incident with a 2-letter title (you'll see the error),

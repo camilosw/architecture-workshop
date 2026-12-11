@@ -3,7 +3,7 @@
 Compare this file with orm_sqlmodel.py.
 
 Run it (with the app started at least once, so the tables exist):
-    python -m comparison.raw_sql
+    uv run python -m comparison.raw_sql
 """
 
 import psycopg

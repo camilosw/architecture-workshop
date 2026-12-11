@@ -34,10 +34,49 @@ Every folder has its own `README.md` with what's new and how to run it.
 
 ## What you need
 
-- **Python 3.12+** – https://www.python.org/downloads/
+- **uv** – installs and manages Python for you (see below). You don't need to install Python yourself.
 - **Node.js 20+** (steps 7 and 8) – https://nodejs.org/
 - **Docker Desktop** (for PostgreSQL, Plan A) **or** a free **Neon** account (Plan B) – see [The database](#the-database-postgresql)
 - A code editor, e.g. **VS Code**
+
+## Python with uv
+
+Computers often have an old Python already installed (for example, macOS
+comes with Python 3.9), and that causes errors. To avoid it we use
+[**uv**](https://docs.astral.sh/uv/): a tool that downloads the right Python
+version and the libraries for each step, automatically.
+
+**Install uv** (only once):
+
+- **macOS, Linux or Windows with WSL** – in a terminal:
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+- **Windows (PowerShell)**:
+  ```powershell
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  ```
+
+Then **close and open the terminal again**, and check it:
+
+```bash
+uv --version
+```
+
+**How we use it** (inside a step's folder):
+
+| Command | What it does |
+|---------|--------------|
+| `uv sync` | Installs the Python version in `.python-version` (3.12) and the libraries listed in `pyproject.toml`, in a private `.venv` folder |
+| `uv run <command>` | Runs a command with that Python and those libraries, e.g. `uv run uvicorn app.main:app --reload` |
+
+Each step folder has:
+
+- `pyproject.toml` – the list of libraries the step needs (like a shopping list).
+- `.python-version` – which Python to use (3.12).
+- `uv.lock` – the exact version of every library, so everybody gets the same thing.
+
+You never need to "activate" anything: just put `uv run` in front of the command.
 
 ## The database (PostgreSQL)
 
@@ -134,11 +173,9 @@ Each step is independent. In general:
 
 ```bash
 cd step-05-forms-crud
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head             # from step 4 on
-uvicorn app.main:app --reload
+uv sync                          # first time: installs Python 3.12 and the libraries
+uv run alembic upgrade head      # from step 4 on
+uv run uvicorn app.main:app --reload
 ```
 
 Then open http://localhost:8000. See each step's README for the details.

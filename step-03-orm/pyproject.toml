@@ -1,0 +1,12 @@
+[project]
+name = "incident-manager-step-03"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.167.0",
+    "uvicorn==0.56.0",
+    "jinja2==3.1.6",
+    "sqlmodel==0.0.50",
+    "psycopg[binary]==3.3.10",
+    "python-dotenv==1.2.4",
+]

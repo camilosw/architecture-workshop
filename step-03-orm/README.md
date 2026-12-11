@@ -31,10 +31,8 @@ Property 1 ──── * Incident
 
 ```bash
 cd step-03-orm
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+uv sync                          # first time: installs Python 3.12 and the libraries
+uv run uvicorn app.main:app --reload
 ```
 
 Open http://localhost:8000. In the terminal you will see the SQL that
@@ -46,8 +44,8 @@ SQLModel generates (`echo=True` in `app/database.py`).
 two things: create an incident, and list the incidents of a property.
 
 ```bash
-python -m comparison.raw_sql
-python -m comparison.orm_sqlmodel
+uv run python -m comparison.raw_sql
+uv run python -m comparison.orm_sqlmodel
 ```
 
 | | Raw SQL (psycopg) | ORM (SQLModel) |

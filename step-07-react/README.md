@@ -41,11 +41,9 @@ Terminal 1 – backend:
 
 ```bash
 cd step-07-react/backend
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload
+uv sync                          # first time: installs Python 3.12 and the libraries
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload
 ```
 
 Terminal 2 – frontend (needs Node.js 20+):

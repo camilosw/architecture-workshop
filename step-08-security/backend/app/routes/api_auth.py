@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api")
 def register(data: UserCredentials):
     try:
         # Public registration always creates tenants. Agents are created
-        # by an admin with:  python -m app.create_agent <email> <password>
+        # by an admin with:  uv run python -m app.create_agent <email> <password>
         return auth_service.register(data.email, data.password)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))

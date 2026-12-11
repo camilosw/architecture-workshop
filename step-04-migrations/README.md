@@ -27,22 +27,20 @@ PostgreSQL must be running (`docker compose up -d` at the root of the repo, or a
 
 ```bash
 cd step-04-migrations
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head             # apply all the migrations
-uvicorn app.main:app --reload
+uv sync                          # first time: installs Python 3.12 and the libraries
+uv run alembic upgrade head      # apply all the migrations
+uv run uvicorn app.main:app --reload
 ```
 
 ## Play with the migrations
 
 ```bash
-alembic history          # list of migrations
-alembic current          # which migration the database is on
+uv run alembic history          # list of migrations
+uv run alembic current          # which migration the database is on
 
-alembic downgrade -1     # undo the last migration (priority disappears)
-alembic current          # -> 0001
-alembic upgrade head     # apply everything again (priority comes back)
+uv run alembic downgrade -1     # undo the last migration (priority disappears)
+uv run alembic current          # -> 0001
+uv run alembic upgrade head     # apply everything again (priority comes back)
 ```
 
 Check the table at any moment:
@@ -56,7 +54,7 @@ docker compose exec db psql -U workshop -d step04 -c '\d incident'
 1. Add `priority` to the `Incident` model in `app/models.py`.
 2. Ask Alembic to compare the models with the database and write the migration:
    ```bash
-   alembic revision --autogenerate -m "add priority to incident"
+   uv run alembic revision --autogenerate -m "add priority to incident"
    ```
 3. **Always read the generated file.** Here we had to add
    `server_default='normal'` by hand, so the incidents that already existed

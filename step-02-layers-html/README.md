@@ -24,10 +24,8 @@ and **only the repository changes**.
 
 ```bash
 cd step-02-layers-html
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+uv sync                          # first time: installs Python 3.12 and the libraries
+uv run uvicorn app.main:app --reload
 ```
 
 Open http://localhost:8000. Look at the terminal: you will see the

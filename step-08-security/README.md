@@ -69,13 +69,11 @@ Terminal 1 – backend:
 
 ```bash
 cd step-08-security/backend
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+uv sync                          # first time: installs Python 3.12 and the libraries
 cp .env.example .env             # then edit .env and set a SECRET_KEY
-alembic upgrade head
-python -m app.create_agent agent@example.com agentpass123
-uvicorn app.main:app --reload
+uv run alembic upgrade head
+uv run python -m app.create_agent agent@example.com agentpass123
+uv run uvicorn app.main:app --reload
 ```
 
 Terminal 2 – frontend:

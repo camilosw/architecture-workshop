@@ -3,7 +3,7 @@
 Compare this file with raw_sql.py.
 
 Run it (with the app started at least once, so the tables exist):
-    python -m comparison.orm_sqlmodel
+    uv run python -m comparison.orm_sqlmodel
 """
 
 from sqlmodel import Session, select

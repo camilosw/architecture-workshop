@@ -1,6 +1,6 @@
 """Entry point of the application.
 
-Run it with:  uvicorn app.main:app --reload
+Run it with:  uv run uvicorn app.main:app --reload
 Then open:    http://localhost:8000        (HTML pages, like step 5)
               http://localhost:8000/docs   (the REST API, interactive docs)
 """
