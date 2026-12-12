@@ -23,7 +23,9 @@ from fastapi.templating import Jinja2Templates
 from app.services import incidents as incident_service
 from app.services import properties as property_service
 
-router = APIRouter()
+# include_in_schema=False: these HTML pages are hidden from /docs, so /docs
+# only lists the JSON API (api_incidents.py).
+router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory="app/templates")
 
 

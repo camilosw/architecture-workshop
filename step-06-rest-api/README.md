@@ -40,6 +40,8 @@ service. That is the reward for separating layers.
 - `app/schemas.py`: SQLModel classes **without** `table=True` that describe the JSON we accept.
 - `app/controllers/api_incidents.py`: the API controllers.
 - `app/main.py`: registers the API and enables **CORS** for the React app (step 7).
+- `app/controllers/incidents.py`: one small change, `APIRouter(include_in_schema=False)`,
+  so the HTML pages don't appear in `/docs` (there they would answer with HTML, not JSON).
 
 ## Run it
 
